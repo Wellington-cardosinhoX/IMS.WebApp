@@ -1,0 +1,34 @@
+﻿@using IMS.CoreBusiness
+
+
+<div id="printable">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Inventories != null)
+            {
+                foreach (var inventory in Inventories)
+                {
+                    <tr>
+                        <td>@inventory.InventoryId</td>
+                        <td>@inventory.InventoryName</td>
+                        <td>@inventory.Quantity</td>
+                        <td>@inventory.Price.ToString("C")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter]
+    public List<Inventory>? Inventories { get; set; }
+}

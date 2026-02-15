@@ -1,0 +1,33 @@
+﻿@page "/"
+@using IMS.CoreBusiness
+@using IMS.UseCases.Inventories.Interfaces
+@using IMS.WebApp.Controls
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+@inject IViewInventoriesByNameUseCase ViewInventoriesByNameUseCase
+
+<PageTitle>Home</PageTitle>
+
+<div class="d-flex justify-content-end">
+    <button class="btn btn-primary mb-2" @onclick="Print">
+        Imprimir
+    </button>
+</div>
+
+<InventoryListComponent
+ Inventories="inventories"
+ />
+
+@code {
+    private List<Inventory>? inventories;
+
+    protected override async Task OnInitializedAsync()
+    {
+        inventories = (await ViewInventoriesByNameUseCase.ExecuteAsync()).ToList();
+    }
+
+    private async Task Print()
+    {
+        await JS.InvokeVoidAsync("window.print");
+    }
+}
